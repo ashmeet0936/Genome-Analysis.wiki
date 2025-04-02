@@ -32,7 +32,7 @@
 
 >What is input and output data?
 
-Input: Raw metagenomic and metatranscriptomic reads from the Sequence Read Archive (SRA).
+Input: Raw metagenomic and meta-transcriptomic reads from the Sequence Read Archive (SRA).
 
 Output: Assembled genomes, binned genomes, annotated genes, expression levels, and differential expression results.
 
@@ -52,9 +52,8 @@ Output: Assembled genomes, binned genomes, annotated genes, expression levels, a
 # Genome Analysis Project Report
 
 ## Project Overview
-The aim of this project is to analyze the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico "dead zone" using metagenomic and metatranscriptomic data. This dead zone refers to low oxygen, which is caused by nutrient runoff, like nitrogen from fertilizers, which leads to blooms of algae. When these algae break down, they use up the oxygen in the water. 
+The aim of this project is to analyze the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico "dead zone" using metagenomic and metatranscriptomic data. This dead zone refers to low oxygen, which is caused by nutrient runoff, like nitrogen from fertilizers, which leads to blooms of algae. When these algae break down, they use up the oxygen in the water. Previous researchers have shown that different bacterial groups inhabit these regions, but very little is known about their metabolic roles in the ecosystem. 
 The study aims to understand how these lesser-known microbial groups contribute to the movement of substances in the environment during these low-oxygen periods.
-
 ## Research Questions
 - What are the metabolic contributions of specific uncultivated lineages (e.g., Marine Group II Euryarchaeota, SAR406, SAR202) during hypoxia?
 - How do these organisms contribute to biogeochemical processes such as carbon and nitrogen cycling in low oxygen environments?
@@ -86,6 +85,68 @@ The study aims to understand how these lesser-known microbial groups contribute 
 - **Results**: Summarized findings, including visualizations and tables.
 - **Scripts**: All analysis scripts and commands for reproducibility, stored in a dedicated folder.
 
+# Methods
+
+## Reads Preprocessing: Trimming + Quality Check (Before and After)
+
+## Quality Check
+
+**FastQC:**
+Purpose: Assess the quality of raw sequencing reads to identify issues such as low-quality regions, adapters, and sequencing errors.
+
+**Steps: **
+
+Download and install FastQC.
+
+Run FastQC on all raw FASTQ files:
+
+`fastqc raw_*.fastq.gz -o fastqc_raw/`
+
+**Trimming:**
+* Trimmomatic:
+
+Purpose: Remove adapters and low-quality bases from reads to improve assembly accuracy.
+
+**Steps:**
+
+* Download and install Trimmomatic.
+* Run Trimmomatic on raw reads:
+
+`java -jar trimmomatic.jar PE -phred33 raw_R1.fastq.gz raw_R2.fastq.gz trimmed_R1.fastq.gz trimmed_R2.fastq.gz ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
+
+Parameters:
+
+* ILLUMINACLIP: Trims adapters.
+* LEADING and TRAILING: Trims low-quality bases from the start and end of reads.
+* SLIDINGWINDOW: Trims regions with low average quality.
+* MINLEN: Discards reads shorter than the specified length.
+
+**Post-Trimming Quality Check:**
+
+**FastQC:**
+
+* Run FastQC on trimmed reads to ensure quality improvement:
+
+`fastqc trimmed_*.fastq.gz -o fastqc_trimmed/`
+
+## Metagenome Assembly
+
+**MEGAHIT:**
+
+
+Purpose: Assemble trimmed reads into contigs using an efficient algorithm for large and complex metagenomic datasets.
+**Steps:**
+* Download and install MEGAHIT.
+* Run MEGAHIT on trimmed reads:
+
+`megahit -r trimmed_*.fastq.gz -o assembly --k-min 21 --k-max 59 --k-step 10`
+
+**Parameters:**
+* -r: Input reads.
+* -o: Output directory.
+* --k-min, --k-max, --k-step: Range of k-mer sizes for assembly optimization
+
+
 ## Project Plan
 - **Timeline**:
   - **Preprocessing**: 15 minutes to assess and trim reads.
@@ -112,7 +173,11 @@ The study aims to understand how these lesser-known microbial groups contribute 
 Metadata includes detailed information about sample collection, sequencing parameters, and environmental conditions. This information is crucial for understanding the context of the data and can be found in the Sequence Read Archive (SRA) and the original study. It helps in interpreting the biological significance of the findings.
 
 ## Discussion
-Through this project, it will provide valuable insights into microbial metabolism in hypoxic zones, contributing to a broader understanding of biogeochemical processes in these environments. Challenges may include handling large datasets and interpreting complex metabolic pathways, but these can be solved through careful planning, the use of robust bioinformatics tools, and collaboration with peers and instructors.
+-Metabolic Flexibility: The ability of microbes to utilize multiple electron acceptors suggests a high degree of metabolic flexibility, enabling them to thrive in fluctuating environmental conditions.  
+
+-Carbon and Nitrogen Cycling: Specific taxa contribute significantly to carbon and nitrogen cycling, with implications for understanding hypoxia dynamics and nutrient transformations.
+
+-Ecological Implications: Insights into microbial metabolism in dead zones can inform predictive models and mitigation strategies for hypoxic environments.
 
 ## Conclusion
-By following this structured approach, I aim to replicate and extend the findings of the original study, hopefully offering new insights into the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone. This work will be documented and shared via GitHub Wiki for transparency and reproducibility, making sure that the methods and results are accessible to the scientific community and future researchers.
+This study provides a comprehensive analysis of the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone. By following this structured approach, I aim to replicate and extend the findings of the original study, hopefully offering new insights into the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone. This work will be documented and shared via GitHub Wiki for transparency and reproducibility, making sure that the methods and results are accessible to the scientific community and future researchers.
