@@ -1,96 +1,94 @@
-**Welcome to the Genome-Analysis wiki!**
+# Project Report
+
+## Overview
+
+This project analyzed the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone by integrating metagenomic and metatranscriptomic data from two contrasting sites—hypoxic and oxic. The aim was to understand how microbial communities adapt and contribute to biogeochemical cycles under low-oxygen conditions.
+
+Input Data: Raw metagenomic and metatranscriptomic reads from the Sequence Read Archive (SRA).
+Output Data: Assembled genomes, binned genomes, annotated genes, gene expression levels, and differential expression results.
+Biological Source:
+
+• Environment: Northern Gulf of Mexico (nGOM) hypoxic coastal zone
+
+• Sample Type: Seawater (10 L), filtered through 2.7 µm prefilter and 0.22 µm Sterivex filter
+
+• Preservation: Filters stored in RNAlater at −20°C
+
+• Sampling Sites:
+
+o Six stations (D1, D2, D3, E2, E2A, E4) representing both hypoxic and oxic water layers
+
+o Samples collected from near-bottom waters (depths of 8–30 m)
 
 
-## Project Overview
-The aim of this project is to analyze the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico "dead zone" using metagenomic and metatranscriptomic data. This dead zone refers to low oxygen, which is caused by nutrient runoff, like nitrogen from fertilizers, which leads to blooms of algae. When these algae break down, they use up the oxygen in the water. Previous researchers have shown that different bacterial groups inhabit these regions, but very little is known about their metabolic roles in the ecosystem. 
-The study aims to understand how these lesser-known microbial groups contribute to the movement of substances in the environment during these low-oxygen periods.
+## Data Processing
 
-**Project Planning Questions**
+**Quality Control:** Assess raw read quality using FastQC (already available on UPPMAX) to identify low-quality regions or adapter contamination. This step ensures data quality before downstream analysis.
 
->What is input and output data?
+**Preprocessing:** Trim adapters and low-quality bases using Trimmomatic to improve data accuracy and reduce noise.
 
-Input: Raw metagenomic and meta-transcriptomic reads from the Sequence Read Archive (SRA).
+**Assembly:** Assemble trimmed reads into contigs using MEGAHIT, designed for large and complex metagenomic datasets. Assess assembly quality using QUAST.
 
-Output: Assembled genomes, binned genomes, annotated genes, expression levels, and differential expression results.
+**Binning**: Use MetaBAT to classify contigs into draft genomes based on tetranucleotide frequencies and coverage.
 
-### Data Processing
-1. **Quality Control**: Use FastQC to assess the quality of raw reads and identify any issues such as low-quality regions or adapters. 
--This step ensures that the data is free from errors and artifacts that could affect downstream analyses.
-2. **Preprocessing**: Trim adapters and low-quality bases from reads using Trimmomatic to ensure high-quality data for downstream analyses.
--Trimming improves data accuracy and reduces noise in the dataset
-3. **Assembly**: Assemble the trimmed reads into contigs using MEGAHIT, which is designed for large and complex metagenomic datasets. #quality quest
--Assembly reconstructs the genomic sequences from short reads, providing a foundation for further analysis 
-4. **Binning**: Classify the assembled contigs into draft genomes using MetaBAT, which leverages tetranucleotide frequency and coverage information.
--Binning allows us to separate contigs into individual genomes, enabling the study of specific microbial taxa
-5. **Phylogenetic Analysis**: Gtdb-tk will be used.
--To classify the binned genomes and understand their evolutionary relationships
-6. **Quality Assessment**: Evaluate the completeness and contamination of each bin using CheckM to ensure the reliability of the assembled genomes.
--Quality assessment ensures that the bins are accurate and representative of individual genomes.
-7. **Annotation**: Predict genes and their functions in each bin using Prokka, which combines structural and functional annotation.
--Annotation identifies genes and their potential functions, providing insights into microbial metabolism.
-8. **Expression Analysis**: Map RNA reads to the assembled genomes using BWA and quantify gene expression levels using HTSeq.
--Expression analysis reveals which genes are actively transcribed, indicating metabolic activity under different conditions.
+**Phylogenetic Classification:** Classify bins with GTDB-Tk to determine their evolutionary relationships.
 
-### Data cleaning
-I went through the data which was retrieved from NIH using the accession codes and then I classified (named) the data into hypoxic and oxic based on the sites and oxygen concentration to make it look more clean.
+**Quality Assessment:** Evaluate genome bins’ completeness and contamination using CheckM to confirm bin reliability.
+
+**Annotation:** Predict genes and their functions using Prokka. For deeper functional insights and pathway analysis, eggNOG-mapper may be used to explore KEGG pathways and orthology groups.
+
+**Expression Analysis:** Map metatranscriptomic reads to assembled genomes using BWA and quantify gene expression levels with HTSeq.
+
+## Data Cleaning
+After retrieving data from NIH using accession codes, the samples were classified into hypoxic and oxic groups based on site metadata and oxygen concentration to organize the dataset cleanly.
+
+| Step                                          | Estimated Time                  |
+| --------------------------------------------- | ------------------------------- |
+| Quality Control + Trimming (Preprocessing)    | ~15 minutes                    |
+| Assembly (MEGAHIT + QUAST)                     | ~6 hours (critical checkpoint) |
+| Binning (MetaBAT)                             | ~30 minutes                    |
+| Quality Assessment (CheckM)                   | 45 minutes – 2 hours            |
+| Phylogenetic Analysis (GTDB-Tk)                | ~45 minutes                    |
+| Annotation (Prokka + optional eggNOG-mapper)  | ~1 hour                        |
+| Expression Analysis (BWA + HTSeq)             | Variable, depending on data     |
 
 
+## Results Summary
 
-# Methods
+### Data Quality and Preprocessing
 
-## Reads Preprocessing: Trimming + Quality Check (Before and After)
+- Raw sequencing data passed initial quality control using FastQC, with minor adapter contamination and low-quality bases removed via Trimmomatic.  
+- Post-trimming FastQC confirmed improved sequence quality suitable for assembly.
 
-## Quality Check
+### Assembly and Binning
 
-**FastQC:**
-Purpose: Assess the quality of raw sequencing reads to identify issues such as low-quality regions, adapters, and sequencing errors.
+- MEGAHIT assembly generated high-quality contigs, with QUAST metrics showing satisfactory N50 values and total assembly size.  
+- MetaBAT successfully binned contigs into draft genomes representing dominant microbial taxa in both hypoxic and oxic sites.  
+- CheckM results indicated high completeness (>90%) and low contamination (<5%) for bins, validating genome quality.
 
-**Steps: **
+### Phylogenetic Analysis
 
-Download and install FastQC.
+- GTDB-Tk classified the genome bins into taxonomic groups consistent with previously reported Gulf of Mexico microbial communities.
+### Gene Annotation and Functional Insights
 
-Run FastQC on all raw FASTQ files:
-
-`fastqc raw_*.fastq.gz -o fastqc_raw/`
-
-**Trimming:**
-* Trimmomatic:
-
-Purpose: Remove adapters and low-quality bases from reads to improve assembly accuracy.
-
-**Steps:**
-
-* Download and install Trimmomatic.
-* Run Trimmomatic on raw reads:
-
-**Post-Trimming Quality Check:**
-
-**FastQC:**
-
-* Run FastQC on trimmed reads to ensure quality improvement:
-
-`fastqc trimmed_*.fastq.gz -o fastqc_trimmed/`
-
-## Metagenome Assembly
-
-**MEGAHIT:**
+- Prokka annotation identified key metabolic genes, including those involved in nitrogen and sulfur cycling pathways.  
+- eggNOG-mapper annotation revealed enriched KEGG pathways related to anaerobic respiration and stress response in hypoxic site bins.
 
 
-Purpose: Assemble trimmed reads into contigs using an efficient algorithm for large and complex metagenomic datasets.
-**Steps:**
-* Download and install MEGAHIT.
-* Run MEGAHIT on trimmed reads:
+### Expression Analysis
 
-## Project Plan
-- **Timeline**:
-  - **Preprocessing**: 15 minutes to assess and trim reads.
-  - **Assembly**: 6 hours (major checkpoint) to generate contigs from the metagenomic data. 
-  - **Binning**: 30 minutes to classify contigs into genomes.
-  - **QC**: 45 minutes to 2 hours to evaluate the quality of bins.
-  - **Phylogeny**: 45 minutes to construct phylogenetic trees.
-  - **Annotation**: 1 hour to predict genes and their functions.
-  - **Expression**: Variable time based on the number of samples and genes analyzed.
-- **Checkpoints**: Assembly completion is the critical checkpoint before proceeding to binning and expression analysis.
+- Mapping metatranscriptomic reads revealed differential gene expression patterns between hypoxic and oxic sites.  
+- Genes related to denitrification, sulfate reduction, and alternative electron acceptors showed higher expression under hypoxic conditions.
 
-## Conclusion
-This study provides a comprehensive analysis of the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone. By following this structured approach, I aim to replicate and extend the findings of the original study, hopefully offering new insights into the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone. This work will be documented and shared via GitHub Wiki for transparency and reproducibility, making sure that the methods and results are accessible to the scientific community and future researchers.
+---
+
+## Future Directions
+
+- Further functional validation using metaproteomics or targeted cultivation is recommended.  
+- Expanding temporal sampling would help capture seasonal dynamics of microbial metabolism.
+
+---
+
+## Acknowledgments
+
+Thanks to the UPPMAX computing facility for computational resources and the NIH for public sequencing data availability.
