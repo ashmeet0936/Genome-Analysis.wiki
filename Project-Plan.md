@@ -132,4 +132,4 @@ After retrieving raw data from SRA, samples were grouped into **hypoxic** and **
 
 Thanks to the **UPPMAX computing facility** for resources and support.  
 Raw sequencing data was sourced from the **NIH Sequence Read Archive (SRA)**.
-The best TA- Lorenzo
+- The best TA- Lorenzo
