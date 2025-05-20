@@ -1,5 +1,5 @@
 
-**Cluster: **UPPMAX (Snowy)
+**Cluster:** UPPMAX (Snowy)
 
 **Scheduler:** SLURM
 
