@@ -2,8 +2,8 @@
 
 ## Overview
 
-This project analyzed the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico (nGOM) dead zone by integrating metagenomic and metatranscriptomic data from two contrasting sites—**hypoxic** and **oxic**.  
-The aim was to understand how microbial communities adapt and contribute to **biogeochemical cycles** under low-oxygen conditions.
+The main aim of the project is to analyze the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico (nGOM) dead zone by integrating metagenomic and metatranscriptomic data from two contrasting sites—**hypoxic** and **oxic**.  
+I try to show how microbial communities adapt and contribute to **biogeochemical cycles** under low-oxygen conditions.
 
 - **Input Data**: Raw metagenomic and metatranscriptomic reads from the Sequence Read Archive (SRA)  
 - **Output Data**: Assembled genomes, binned genomes, annotated genes, gene expression levels, and differential expression results
@@ -23,7 +23,7 @@ The aim was to understand how microbial communities adapt and contribute to **bi
 ## Data Processing
 
 ### Quality Control  
-Used **FastQC** (available on UPPMAX) to assess raw reads for quality, adapter content, and sequence duplication.  
+I used **FastQC** (available on UPPMAX) to assess raw reads for quality, adapter content, and sequence duplication.  
 
 ### Preprocessing  
 **Trimmomatic** was used to trim adapters and low-quality regions, improving read quality for downstream analysis.  
@@ -47,17 +47,17 @@ Used **FastQC** (available on UPPMAX) to assess raw reads for quality, adapter c
 
 ### Expression Analysis  
 Mapped metatranscriptomic reads to assembled genomes using **BWA**.  
-Gene counts were generated using **HTSeq** for expression quantification.
+Then gene counts were generated using **HTSeq** for expression quantification.
 
 ---
 
 ## Data Cleaning
 
-After retrieving raw data from SRA, samples were grouped into **hypoxic** and **oxic** based on oxygen metadata for proper categorization.
+After retrieving raw data from SRA, I grouped the samples into **hypoxic** and **oxic** based on oxygen metadata for proper categorization.
 
 ---
 
-## Estimated Time Per Step
+## Estimation of Time needed for each step
 
 | Step                                         | Estimated Time                  |
 |---------------------------------------------|---------------------------------|
@@ -70,8 +70,6 @@ After retrieving raw data from SRA, samples were grouped into **hypoxic** and **
 | Expression Analysis (BWA + HTSeq)           | Variable, depending on data     |
 
 ---
-
-## Results Summary
 
 ### Data Quality and Preprocessing
 
