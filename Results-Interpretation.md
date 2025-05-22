@@ -9,6 +9,10 @@
 | # contigs ≥ 5 kbp | 5,432      | 5,306        |
 | GC content        | 47.39%     | 48.64%       |
 
+![image](https://github.com/user-attachments/assets/c6931271-4120-4324-8ef7-d312780d8dbf)
+
+---
+
 ### Assembly Quality Comparison: D1 (Oxic) vs D3 (Hypoxic)
 
 Two common metrics used to assess metagenome assembly quality are **total contigs** and **N50**.
@@ -24,9 +28,11 @@ Together, these metrics suggest that **D3’s assembly is more contiguous** than
 These differences may reflect variations in microbial community complexity or DNA quality between oxic and hypoxic environments in the Gulf of Mexico.
 
 ---
----
-The bar plot below visualizes the number of mapped reads for each genomic bin across two samples, **D1** and **D3**.
+
+_The bar plot below visualizes the number of mapped reads for each genomic bin across two samples, **D1** and **D3**._
+
 ![bar_bins](https://github.com/user-attachments/assets/a3c4f008-bb92-4f9c-920f-a41922487d15)
+
 ---
 
 _**Interpretation:**_
