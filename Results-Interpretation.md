@@ -29,19 +29,7 @@ These differences may reflect variations in microbial community complexity or DN
 
 ---
 
-_The bar plot below visualizes the number of mapped reads for each genomic bin across two samples, **D1** and **D3**._
 
-![bar_bins](https://github.com/user-attachments/assets/a3c4f008-bb92-4f9c-920f-a41922487d15)
-
----
-
-_**Interpretation:**_
-- Most bins derived from the D1 dataset (bins prefixed with `D1_`) generally show higher mapped reads in the **D1** sample compared to **D3**. This suggests that these bins are more representative of the microbial communities present in the D1 environment.
-- Conversely, some bins derived from the D3 dataset (bins prefixed with `D3_`), such as `D3_bin10`, exhibit substantially higher mapped reads in the **D3** sample. This indicates site-specific enrichment and suggests that these bins may be more prevalent or unique to the D3 environment.
-- This differential abundance pattern highlights potential biological or environmental differences between the two sample sites. Certain bins are more prevalent in their corresponding original sample, which is an expected outcome if the binning process accurately captured distinct microbial communities.
-- The plot confirms that many bins have higher mapped reads in their originating site, which supports the quality of binning and mapping. This is a positive indication that the binning process was successful in capturing distinct microbial populations.
-- The strikingly higher abundance of `D3_bin10` in D3 (compared to D1) suggests it may represent a microbial population or genomic feature unique or more abundant in that site. This could be due to specific environmental conditions or ecological niches present in D3.
-- Bins with similar mapped read counts across both samples might indicate shared or ubiquitous populations. These bins could represent microbial communities that are common to both environments, suggesting a degree of overlap in the microbial composition.
 
 ### Linking Assembly Quality to Bin Abundance and Biological Interpretation
 
@@ -56,7 +44,19 @@ For D1, further improvements could be explored—such as tweaking assembly param
 Ultimately, tying together assembly metrics and mapping success gives us both technical validation and biological insight. Where the data assembles cleanly, the biology is easier to interpret—and where it's fragmented, we know where to dig deeper. This alignment helps us not only understand which taxa dominate each environment but also identify the genetic mechanisms that may explain why.
 
 ---
+_The bar plot below visualizes the number of mapped reads from HTSEQ for each genomic bin across two samples, **D1** and **D3**._
 
+![bar_bins](https://github.com/user-attachments/assets/a3c4f008-bb92-4f9c-920f-a41922487d15)
+
+---
+
+_**Interpretation:**_
+- Most bins derived from the D1 dataset (bins prefixed with `D1_`) generally show higher mapped reads in the **D1** sample compared to **D3**. This suggests that these bins are more representative of the microbial communities present in the D1 environment.
+- Conversely, some bins derived from the D3 dataset (bins prefixed with `D3_`), such as `D3_bin10`, exhibit substantially higher mapped reads in the **D3** sample. This indicates site-specific enrichment and suggests that these bins may be more prevalent or unique to the D3 environment.
+- This differential abundance pattern highlights potential biological or environmental differences between the two sample sites. Certain bins are more prevalent in their corresponding original sample, which is an expected outcome if the binning process accurately captured distinct microbial communities.
+- The plot confirms that many bins have higher mapped reads in their originating site, which supports the quality of binning and mapping. This is a positive indication that the binning process was successful in capturing distinct microbial populations.
+- The strikingly higher abundance of `D3_bin10` in D3 (compared to D1) suggests it may represent a microbial population or genomic feature unique or more abundant in that site. This could be due to specific environmental conditions or ecological niches present in D3.
+- Bins with similar mapped read counts across both samples might indicate shared or ubiquitous populations. These bins could represent microbial communities that are common to both environments, suggesting a degree of overlap in the microbial composition.
 ### Bar Plot – Number of MAGs per Phylum
 
 This plot counts how many MAGs (metagenome-assembled genomes) belong to each bacterial phylum:
