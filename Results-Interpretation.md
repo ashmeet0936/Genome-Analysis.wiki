@@ -26,7 +26,7 @@ The **total number of contigs** reflects how fragmented an assembly is. Simply p
 
 The **N50** value provides another key perspective—it is the contig length at which 50% of the total assembly is contained in contigs of that length or longer. A higher N50 usually means that the assembly has longer average contigs. For D1, the N50 was approximately **1.5 kb**, while D3 showed a slightly higher N50 of about **1.7 kb**.
 
-_**Interpretation**_
+_**Observations**_
 
 Together, these metrics suggest that **D3’s assembly is more contiguous** than D1’s. It has fewer contigs and a higher N50, indicating that the assembler was able to reconstruct longer stretches of DNA more consistently in the hypoxic sample. On the other hand, **D1 appears more fragmented**, with a greater number of shorter contigs overall.
 
