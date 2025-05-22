@@ -43,7 +43,6 @@ I used **FastQC** (available on UPPMAX) to assess raw reads for quality, adapter
 
 ### Annotation  
 **Prokka** predicted genes and functions in each bin.  
-**eggNOG-mapper** (optional) was used for deeper functional annotation, KEGG pathway mapping, and ortholog detection.
 
 ### Expression Analysis  
 Mapped metatranscriptomic reads to assembled genomes using **BWA**.  
@@ -71,36 +70,74 @@ After retrieving raw data from SRA, I grouped the samples into **hypoxic** and *
 
 ---
 
-### Data Quality and Preprocessing
+# Metagenomic Analysis Workflow
+---
 
-- **FastQC** detected minor adapter contamination and quality drop-off at ends.  
-- **Trimmomatic** removed low-quality reads and adapters.  
-- Post-trimming **FastQC** confirmed improvements.
+## Data Quality and Preprocessing
 
-### Assembly and Binning
+### Initial Quality Check 
+- **Why:** It's important to catch quality problems early so they don’t affect the rest of the workflow.
 
-- **MEGAHIT** produced high-quality assemblies with good N50 values.  
-- **MetaBAT** recovered representative genome bins for dominant taxa.  
-- **CheckM** results:  
-  - Completeness > 90%  
-  - Contamination < 5%
+### Read Trimming
+- **Why:** Clean reads are crucial for getting good assemblies and reducing noise in downstream analyses.
 
-### Phylogenetic Analysis
+### Post-Trim Quality Check
+- **Tool:** `FastQC` (again)  
+- Re-ran FastQC on the trimmed reads to make sure the problems were fixed.  
+- **Why:** Always a good idea to confirm that trimming worked before moving on.
 
-- **GTDB-Tk** assigned bins to expected microbial taxa in line with known Gulf of Mexico communities.
+---
 
-### Gene Annotation and Functional Insights
+### Metagenome Assembly
+- **Tool:** `MEGAHIT`  
+- Assembled the trimmed reads into contigs. The assemblies looked good, with solid N50 values.  
+- **Why:** Longer contigs give us better chances of identifying genes and reconstructing genomes.
 
-- **Prokka** annotated genes linked to **nitrogen and sulfur cycling**.  
-- **eggNOG-mapper** revealed enriched **KEGG pathways** in hypoxic bins related to:
-  - Anaerobic respiration  
-  - Oxidative stress response  
+###  Genome Binning
+- **Tool:** `MetaBAT`  
+- Grouped the assembled contigs into genome bins representing the important microbial individuals.  
+- **Why:** This lets us study individual microbial genomes from the mixed community.
 
-### Expression Analysis
+### Bin Quality Check
+- **Tool:** `CheckM`  
+- Most bins had:  
+  - **>90% completeness**  
+  - **<5% contamination**  
+- **Why:** We only want to keep bins that are reasonably complete and clean for further analysis.
 
-- Metatranscriptomic reads were successfully mapped using **BWA**.  
-- **HTSeq** quantified gene expression:
-  - Upregulation of genes related to **denitrification**, **sulfate reduction**, and **alternative electron acceptors** in **hypoxic** zones.
+---
+
+## Phylogenetic Analysis
+
+- **Tool:** `GTDB-Tk`  
+- Classified the genome bins taxonomically. Most bins matched known microbes from Gulf of Mexico environments.  
+- **Why:** Helps us confirm we're looking at the right organisms and compare to previous studies.
+
+---
+
+## Gene Annotation and Functional Insights
+
+### Gene Annotation
+- **Tool:** `Prokka`  
+- Annotated key genes, especially those related to nitrogen and sulfur cycling.  
+- **Why:** These genes tell us a lot about how microbes interact with the environment.
+
+---
+
+## Expression Analysis
+
+### 🎯 Read Mapping
+- **Tool:** `BWA`  
+- Mapped metatranscriptomic reads to the genome bins to see what was being actively expressed.  
+- **Why:** DNA tells us what’s there. RNA tells us what’s *actually happening*.
+
+### 📈 Gene Expression Quantification
+- **Tool:** `HTSeq`  
+- Counted transcripts and found strong expression of genes involved in:  
+  - Denitrification  
+  - Sulfate reduction  
+  - Use of alternative electron acceptors  
+- **Why:** This helps link gene presence to microbial activity in hypoxic conditions.
 
 ---
 
