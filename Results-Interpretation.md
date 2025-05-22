@@ -55,3 +55,34 @@ For D1, further improvements could be explored—such as tweaking assembly param
 
 Ultimately, tying together assembly metrics and mapping success gives us both technical validation and biological insight. Where the data assembles cleanly, the biology is easier to interpret—and where it's fragmented, we know where to dig deeper. This alignment helps us not only understand which taxa dominate each environment but also identify the genetic mechanisms that may explain why.
 
+---
+
+### Bar Plot – Number of MAGs per Phylum
+
+This plot counts how many MAGs (metagenome-assembled genomes) belong to each bacterial phylum:
+
+![image](https://github.com/user-attachments/assets/5c58b806-9c05-45ee-ad9c-7e86ac928605)
+
+
+We used GTDB-Tk to classify high-quality MAGs from sites D1 and D3. Most genomes belonged to the phyla **Actinomycetota** and **Planctomycetota**. Specifically, three bins (D1_bin14, D1_bin2, and D1_bin24) were classified under **Actinomycetota**, while two bins (D1_bin4 and D3_bin32) were classified under **Planctomycetota**. Notably, several bins, such as **D3_bin10** and **D3_bin18**, had no close genome references, indicating potential taxonomic novelty. In contrast, **D1_bin2** and **D1_bin24** showed high ANI values (>97%) to known genomes, suggesting close taxonomic placement. The ANI values for these bins were 98.0% and 97.89%, respectively, indicating a high degree of similarity to their closest reference genomes. These results highlight the diverse taxonomic composition of the sampled sites and the presence of potentially novel microbial lineages.
+
+### Scatter Plot – ANI vs. MSA Percent
+
+This shows how closely each MAG matches known genomes (ANI) versus how much of the genome was aligned (MSA %)
+
+![image](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
+
+ANI (Average Nucleotide Identity) reflects similarity to the closest reference genome (higher = more similar).
+
+MSA Percent is a proxy for how much of the genome was confidently aligned to reference markers.
+
+Here, each point represents a bin, with the x-axis showing the ANI percentage and the y-axis showing the MSA percent. The color and shape of each point indicate the phylum to which the bin belongs, as well as the specific bin identifier. From the plot, we can see that most bins have high ANI values, indicating a close genetic relationship to known reference genomes. The MSA percent varies among the bins, reflecting differences in genome completeness and assembly quality. Notably, some bins like D3_bin10 and D3_bin18 have lower MSA percentages, which might be due to their potential taxonomic novelty and lack of close matches to known genomes. In contrast, bins such as D1_bin2 and D1_bin24 show high ANI and MSA values, suggesting they are closely related to known genomes and have high-quality assemblies. It confirms the phylogenetic resolution and confidence in the MAGs : MAGs in the top-right (high ANI and high MSA%) are the most trustworthy for downstream analysis.
+
+### Relative Evolutionary Divergence (RED)
+
+The graph shows the Relative Evolutionary Divergence (RED) values grouped by phylum for the quality bins, which gives an idea of how evolutionarily diverged each bin is.
+
+![image](https://github.com/user-attachments/assets/88f84bfc-8e6b-4577-b610-5dcbf963d009)
+
+Actinomycetota (D1_bin14) has the highest RED value at around 0.983, meaning it’s one of the most diverged lineages in the set and, according to GTDB, this usually places it close to genus or species-level nodes in the evolutionary tree. Bins from Nitrospinota, Pseudomonadota, and Marinisomatota (all from D3) have moderate RED values between about 0.90 and 0.94, indicating they are less diverged and might represent earlier branching or more conserved taxa. Some bins like D1_bin2 and D1_bin24 don’t have RED values, probably because they were only classified up to a higher taxonomic level such as domain or phylum, which happens when GTDB-Tk confidence is low. In general, higher RED values suggest more recent diversification or finer taxonomic resolution, while lower values usually correspond to older, more basal lineages or groups that haven’t diverged enough to be classified in detail.
+
