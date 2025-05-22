@@ -10,9 +10,6 @@ Tool: MEGAHIT
 
 Command:
 
-bash
-Copy
-Edit
 megahit \
   -1 step2_trim/D1_DNAOX_1.fastq.gz \
   -2 step2_trim/D1_DNAOX_2.fastq.gz \
@@ -25,9 +22,7 @@ Tool: MetaBAT2
 
 Command:
 
-bash
-Copy
-Edit
+
 metabat2 -i megahit_out_D1/final.contigs.fa \
          -o metabat2_out_D1/D1_binning
 Output: metabat2_out_D*/D*_bin*.fa
@@ -64,6 +59,6 @@ Output: /home/ashdos28/scripts/prokka_output/<bin>/
 # 7. Read Mapping & Coverage
 Tool: BWA mem + samtools
 
-Purpose: verify assembly support & calculate per‑genome coverage
+ In order to verify assembly support & calculate per‑genome coverage
 
 Output: coverage text files in /home/ashdos28/scripts/bwa_out/
