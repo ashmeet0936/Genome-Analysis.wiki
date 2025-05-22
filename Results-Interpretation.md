@@ -91,7 +91,7 @@ The graph shows the Relative Evolutionary Divergence (RED) values grouped by phy
 
 Actinomycetota (D1_bin14) has the highest RED value at around 0.983, meaning it’s one of the most diverged lineages in the set and, according to GTDB, this usually places it close to genus or species-level nodes in the evolutionary tree. Bins from Nitrospinota, Pseudomonadota, and Marinisomatota (all from D3) have moderate RED values between about 0.90 and 0.94, indicating they are less diverged and might represent earlier branching or more conserved taxa. Some bins like D1_bin2 and D1_bin24 don’t have RED values, probably because they were only classified up to a higher taxonomic level such as domain or phylum, which happens when GTDB-Tk confidence is low. In general, higher RED values suggest more recent diversification or finer taxonomic resolution, while lower values usually correspond to older, more basal lineages or groups that haven’t diverged enough to be classified in detail.
 
-# Biological Inference:
+##  Concluding remarks:
 ### Implications for Downstream Analysis
 
 Assemblies with higher N50 and fewer contigs generally produce more reliable genome bins, because longer contigs reduce the chance of graph-based mis‐binning and chimeric joins. This means that D3 bins—showing higher contiguity—will likely yield cleaner, more complete MAGs when run through MetaBAT2 and CheckM. Likewise, strong assembly metrics improve taxonomic assignments in GTDB-Tk (fewer gaps and ambiguities) and lead to more comprehensive enzyme and gene calls in Prokka. In contrast, highly fragmented assemblies can split genes across contigs, causing underestimates of metabolic pathways and potentially missing low‐abundance functions.
