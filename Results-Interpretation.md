@@ -25,11 +25,12 @@ These differences may reflect variations in microbial community complexity or DN
 
 ---
 ---
+The bar plot below visualizes the number of mapped reads for each genomic bin across two samples, **D1** and **D3**.
 ![bar_bins](https://github.com/user-attachments/assets/a3c4f008-bb92-4f9c-920f-a41922487d15)
 ---
 ## Mapped Reads per Bin by Sample
 
-The bar plot above visualizes the number of mapped reads for each genomic bin across two samples, **D1** and **D3**.
+
 
 ### Interpretation:
 - Most bins derived from the D1 dataset (bins prefixed with `D1_`) generally show higher mapped reads in the **D1** sample compared to **D3**. This suggests that these bins are more representative of the microbial communities present in the D1 environment.
