@@ -11,6 +11,8 @@
 
 ![image](https://github.com/user-attachments/assets/c6931271-4120-4324-8ef7-d312780d8dbf)
 
+![image](https://github.com/user-attachments/assets/124dfa59-ff8b-4a40-9005-69b9f7db0491)
+
 ---
 
 ### Assembly Quality Comparison: D1 (Oxic) vs D3 (Hypoxic)
