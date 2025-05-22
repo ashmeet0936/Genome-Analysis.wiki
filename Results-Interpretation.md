@@ -9,6 +9,20 @@
 | # contigs ≥ 5 kbp | 5,432      | 5,306        |
 | GC content        | 47.39%     | 48.64%       |
 
+## Assembly Quality Comparison: D1 (Oxic) vs D3 (Hypoxic)
+
+Two common metrics used to assess metagenome assembly quality are **total contigs** and **N50**.
+
+The **total number of contigs** reflects how fragmented an assembly is. Simply put, it tells us how many contiguous sequences the assembler was able to generate. For sample **D1 (oxic)**, the assembly produced approximately **201,000 contigs**, while **D3 (hypoxic)** yielded around **179,000 contigs**. In general, having fewer contigs suggests a more contiguous and less fragmented assembly, which makes downstream analysis more reliable.
+
+The **N50** value provides another key perspective—it is the contig length at which 50% of the total assembly is contained in contigs of that length or longer. A higher N50 usually means that the assembly has longer average contigs. For D1, the N50 was approximately **1.5 kb**, while D3 showed a slightly higher N50 of about **1.7 kb**.
+
+### Interpretation
+
+Together, these metrics suggest that **D3’s assembly is more contiguous** than D1’s. It has fewer contigs and a higher N50, indicating that the assembler was able to reconstruct longer stretches of DNA more consistently in the hypoxic sample. On the other hand, **D1 appears more fragmented**, with a greater number of shorter contigs overall.
+
+These differences may reflect variations in microbial community complexity or DNA quality between oxic and hypoxic environments in the Gulf of Mexico.
+
 ---
 ---
 ![bar_bins](https://github.com/user-attachments/assets/a3c4f008-bb92-4f9c-920f-a41922487d15)
