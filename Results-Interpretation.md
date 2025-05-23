@@ -89,6 +89,52 @@ The graph shows the Relative Evolutionary Divergence (RED) values grouped by phy
 
 Actinomycetota (D1_bin14) has the highest RED value at around 0.983, meaning it’s one of the most diverged lineages in the set and, according to GTDB, this usually places it close to genus or species-level nodes in the evolutionary tree. Bins from Nitrospinota, Pseudomonadota, and Marinisomatota (all from D3) have moderate RED values between about 0.90 and 0.94, indicating they are less diverged and might represent earlier branching or more conserved taxa. Some bins like D1_bin2 and D1_bin24 don’t have RED values, probably because they were only classified up to a higher taxonomic level such as domain or phylum, which happens when GTDB-Tk confidence is low. In general, higher RED values suggest more recent diversification or finer taxonomic resolution, while lower values usually correspond to older, more basal lineages or groups that haven’t diverged enough to be classified in detail.
 
+### Functional Annotation - Prokka
+
+![image](https://github.com/user-attachments/assets/27a634f9-622b-4cd6-85f7-87dcced82af3)
+
+From the three separate bar plots showing CDS, tRNA, and rRNA counts across the genome bins, we can see some interesting differences between the samples. The CDS counts (which represent coding sequences) vary quite a bit, with bins like **D1_bin4** and **D3_bin32** having the highest numbers, indicating they might contain more genes or larger genomes. The tRNA counts are somewhat more consistent across bins but still show some variation — bins from the **D3** group tend to have slightly higher tRNA counts. For rRNA, the counts are generally low, which is expected since rRNAs are fewer in number but essential for protein synthesis. Having separate y-axis scales for each feature helps highlight these differences clearly without one feature overshadowing the others. Overall, this suggests differences in genome complexity and potentially functional capacity between the bins from different environmental samples.
+
+
+# Top 10 Genes in Oxic Condition
+
+| Gene  | Condition | MappedReads |
+|-------|-----------|-------------|
+| atpB  | Oxic      | 9619        |
+| pth   | Oxic      | 9619        |
+| guaB  | Oxic      | 9619        |
+| argG  | Oxic      | 9619        |
+| guaA  | Oxic      | 9619        |
+| truB  | Oxic      | 9619        |
+| truA  | Oxic      | 9619        |
+| hisD  | Oxic      | 9619        |
+| metK  | Oxic      | 9619        |
+| pyrG  | Oxic      | 9619        |
+
+![image](https://github.com/user-attachments/assets/9b713abd-b163-46f5-b4e7-97fb0462d6b1)
+
+# Top 10 Genes in Hypoxic Condition
+
+| Gene  | Condition | MappedReads |
+|-------|-----------|-------------|
+| argG  | Hypoxic   | 13957       |
+| metK  | Hypoxic   | 13957       |
+| pyrG  | Hypoxic   | 13957       |
+| pth   | Hypoxic   | 13957       |
+| btuD_1| Hypoxic   | 13957       |
+| btuD_2| Hypoxic   | 13957       |
+| hisD  | Hypoxic   | 13957       |
+| guaA  | Hypoxic   | 13957       |
+| miaB  | Hypoxic   | 13957       |
+| atpB  | Hypoxic   | 13957       |
+
+![image](https://github.com/user-attachments/assets/9669fc1a-51da-4a53-a6c4-6b299cc68093)
+
+---
+The barplot visualizes the top 10 key functional genes ranked by their mapped read counts in the two different environmental conditions: oxic and hypoxic. Each bar represents the relative abundance of gene transcripts, reflecting the activity level of these genes in microbial communities exposed to oxygen-rich versus oxygen-poor environments. The similar heights of the bars for many genes across both conditions suggest a core set of essential genes that remain active regardless of oxygen availability. Meanwhile, differences in some gene abundances hint at specialized adaptations or metabolic shifts related to oxygen levels.
+
+I infer that microorganisms adapt to their environment by altering gene expression to optimize survival and growth. In oxic conditions, genes involved in ATP synthesis (*atpB*), amino acid synthesis (*argG*, *hisD*), and nucleotide metabolism (*pyrG*, *metK*) maintain high activity, supporting cellular energy and biosynthesis. Under hypoxic conditions, while many of these core genes remain highly expressed, the increased expression of genes like *btuD* (part of vitamin B12 transport) and *miaB* (involved in tRNA modification) may reflect metabolic adjustments to limited oxygen availability.
+
 ##  Concluding remarks:
 
 ### Implications for Downstream Analysis
