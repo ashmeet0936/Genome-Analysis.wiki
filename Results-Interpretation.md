@@ -42,9 +42,9 @@ One of the key advantages of a high-quality assembly—reflected in metrics like
 
 In contrast, the oxic sample (**D1**) presented a more fragmented assembly with many short contigs. This kind of fragmentation can scatter reads across multiple contigs and bins, lowering per-bin counts and making it more difficult to reconstruct full genome sequences or capture complete gene pathways. Even if the same taxa are present, they’re harder to assemble and map when the data is this fragmented.
 
-These observations suggest clear differences in community structure between the samples. The hypoxic community in D3 seems both better assembled and more dominated by a few taxa, which could explain why it assembles more cleanly and supports stronger binning. This makes D3 a particularly attractive target for downstream functional analysis, especially of bins involved in hypoxia-related pathways like denitrification, sulfate reduction, and use of alternative electron acceptors. Bins like `D3_bin10` and `D3_bin18` are strong candidates for focused metabolic exploration, as they may carry key genes for survival in low-oxygen environments.
+In my opinion,these observations suggest clear differences in community structure between the samples. The hypoxic community in D3 seems both better assembled and more dominated by a few taxa, which could explain why it assembles more cleanly and supports stronger binning. This makes D3 a particularly attractive target for downstream functional analysis, especially of bins involved in hypoxia-related pathways like denitrification, sulfate reduction, and use of alternative electron acceptors. Bins like `D3_bin10` and `D3_bin18` are strong candidates for focused metabolic exploration, as they may carry key genes for survival in low-oxygen environments.
 
-Ultimately, tying together assembly metrics and mapping success gives us both technical validation and biological insight. Where the data assembles cleanly, the biology is easier to interpret—and where it's fragmented, we know where to dig deeper. This alignment helps us not only understand which taxa dominate each environment but also identify the genetic mechanisms that may explain why.
+Ultimately, tying together assembly metrics and mapping success gives us both technical validation and biological insight. Where the data assembles cleanly, the biology is easier to interpret—and where it's fragmented, we know where to dig deeper.
 
 ---
 _The bar plot below visualizes the number of mapped reads from HTSEQ for each genomic bin across two samples, **D1** and **D3**._
@@ -67,11 +67,11 @@ This plot counts how many MAGs (metagenome-assembled genomes) belong to each bac
 ![image](https://github.com/user-attachments/assets/5c58b806-9c05-45ee-ad9c-7e86ac928605)
 
 
-We used GTDB-Tk to classify high-quality MAGs from sites D1 and D3. Most genomes belonged to the phyla **Actinomycetota** and **Planctomycetota**. Specifically, three bins (D1_bin14, D1_bin2, and D1_bin24) were classified under **Actinomycetota**, while two bins (D1_bin4 and D3_bin32) were classified under **Planctomycetota**. Notably, several bins, such as **D3_bin10** and **D3_bin18**, had no close genome references, indicating potential taxonomic novelty. In contrast, **D1_bin2** and **D1_bin24** showed high ANI values (>97%) to known genomes, suggesting close taxonomic placement. The ANI values for these bins were 98.0% and 97.89%, respectively, indicating a high degree of similarity to their closest reference genomes. These results highlight the diverse taxonomic composition of the sampled sites and the presence of potentially novel microbial lineages.
+I used GTDB-Tk to classify high-quality MAGs from sites D1 and D3. Most genomes belonged to the phyla **Actinomycetota** and **Planctomycetota**. Specifically, three bins (D1_bin14, D1_bin2, and D1_bin24) were classified under **Actinomycetota**, while two bins (D1_bin4 and D3_bin32) were classified under **Planctomycetota**. Notably, several bins, such as **D3_bin10** and **D3_bin18**, had no close genome references, indicating potential taxonomic novelty. In contrast, **D1_bin2** and **D1_bin24** showed high ANI values (>97%) to known genomes, suggesting close taxonomic placement. The ANI values for these bins were 98.0% and 97.89%, respectively, indicating a high degree of similarity to their closest reference genomes. These results highlight the diverse taxonomic composition of the sampled sites and the presence of potentially novel microbial lineages.
 
 ### Scatter Plot – ANI vs. MSA Percent
 
-This shows how closely each MAG matches known genomes (ANI) versus how much of the genome was aligned (MSA %)
+It shows how closely each MAG matches known genomes (ANI) versus how much of the genome was aligned (MSA %)
 
 ![image](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
 
@@ -79,7 +79,7 @@ ANI (Average Nucleotide Identity) reflects similarity to the closest reference g
 
 MSA Percent is a proxy for how much of the genome was confidently aligned to reference markers.
 
-Here, each point represents a bin, with the x-axis showing the ANI percentage and the y-axis showing the MSA percent. The color and shape of each point indicate the phylum to which the bin belongs, as well as the specific bin identifier. From the plot, we can see that most bins have high ANI values, indicating a close genetic relationship to known reference genomes. The MSA percent varies among the bins, reflecting differences in genome completeness and assembly quality. Notably, some bins like D3_bin10 and D3_bin18 have lower MSA percentages, which might be due to their potential taxonomic novelty and lack of close matches to known genomes. In contrast, bins such as D1_bin2 and D1_bin24 show high ANI and MSA values, suggesting they are closely related to known genomes and have high-quality assemblies. It confirms the phylogenetic resolution and confidence in the MAGs : MAGs in the top-right (high ANI and high MSA%) are the most trustworthy for downstream analysis.
+In the graph color and shape of each point indicate the phylum to which the bin belongs, as well as the specific bin identifier. From the plot, we can see that most bins have high ANI values, indicating a close genetic relationship to known reference genomes. The MSA percent varies among the bins, reflecting differences in genome completeness and assembly quality. Notably, some bins like D3_bin10 and D3_bin18 have lower MSA percentages, which might be due to their potential taxonomic novelty and lack of close matches to known genomes. In contrast, bins such as D1_bin2 and D1_bin24 show high ANI and MSA values, suggesting they are closely related to known genomes and have high-quality assemblies. It confirms the phylogenetic resolution and confidence in the MAGs : MAGs in the top-right (high ANI and high MSA%) are the most trustworthy for downstream analysis.
 
 ### Relative Evolutionary Divergence (RED)
 
@@ -147,7 +147,9 @@ It’s worth noting that even the best assemblies can have gaps in low-coverage 
 
 ### Conclusion
 
-Overall, the pipeline I used produced high-quality MAGs—especially from the D3 (hypoxic) samples, which showed better contiguity and bin completeness. These results provide a guide for which bins one might focus on for metabolic reconstruction and ecological interpretation. Next steps could include integrating expression data and testing for key functional pathways in these communities.The combination of genome binning, functional annotation with Prokka, and gene expression quantification using HTSeq provided me a powerful framework to understand microbial community functions.  By linking key functional genes identified by Prokka with their expression profiles under oxic and hypoxic conditions, my project gave valuable insights into the adaptive strategies of different microbial populations.
+The study that I did put together good quality genome assembly, grouping of genomes (binning), and gene annotation with gene expression data to better understand what microbes can do and how active they are in different environments. The assembly and CheckM tests showed that our genome bins were mostly complete and not contaminated, so we can trust the data for further analysis. Using Prokka, I found important genes that help microbes with things like metabolism, moving molecules around, and dealing with stress, which are key for how microbes survive and adapt.
+
+When I looked at the gene expression data from HTSeq, I saw clear differences between microbes living in oxygen-rich (oxic) and low-oxygen (hypoxic) conditions. For example, genes involved in energy production and building blocks for DNA were more active in oxic conditions, while some stress-related genes were turned on more in hypoxic conditions. This shows how microbes change what they do depending on their environment.
 
 
 
