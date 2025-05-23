@@ -1,6 +1,6 @@
 
 
-## Overview
+# Overview
 
 The main aim of the project is to analyze the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico (nGOM) dead zone by integrating metagenomic and metatranscriptomic data from two contrasting sites—**hypoxic** and **oxic**.  
 I try to show how microbial communities adapt and contribute to **biogeochemical cycles** under low-oxygen conditions.
@@ -189,9 +189,7 @@ After retrieving raw data from SRA, I grouped the samples into **hypoxic** and *
 ---
 # 🧬 Comparing Microbial Communities in Oxic (D1) and Hypoxic (D3) Environments
 
-## Background
-
-We analyzed metagenomic samples from two environments in the Gulf of Mexico:
+I analyzed metagenomic samples from two environments in the Gulf of Mexico:
 
 - **D1 (Oxic)**: An area with oxygen present.
 - **D3 (Hypoxic)**: A zone with very low or no oxygen.
@@ -250,7 +248,7 @@ I used **GTDB-Tk** to classify the bins taxonomically.
 
 ## How Similar Are These Genomes to Known Ones?
 
-We compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
+I compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
 
 ![ANI vs. MSA](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
 
@@ -278,7 +276,7 @@ RED stands for **Relative Evolutionary Divergence**. Higher RED = more recently 
 
 ## What Functions Do These Microbes Have?
 
-We ran **Prokka** to find protein-coding genes, tRNAs, and rRNAs.
+I ran **Prokka** to find protein-coding genes, tRNAs, and rRNAs.
 
 ![Functional Annotation](https://github.com/user-attachments/assets/27a634f9-622b-4cd6-85f7-87dcced82af3)
 
@@ -294,7 +292,7 @@ We ran **Prokka** to find protein-coding genes, tRNAs, and rRNAs.
 
 ## Which Genes Are Most Abundant?
 
-I counted which genes had the most reads in each environment.
+Then I counted which genes had the most reads in each environment.
 
 ### Important Genes in D1 (Oxic)
 
