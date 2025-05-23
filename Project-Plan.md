@@ -19,7 +19,10 @@ I try to show how microbial communities adapt and contribute to **biogeochemical
   - Collected from near-bottom waters (depths of 8–30 m)
 
 ---
+## Directory Structure
+![image](https://github.com/user-attachments/assets/e5985bb3-74ed-49d4-892d-0f8fd7fe3038)
 
+---
 ## Data Processing
 
 ### Quality Control  
