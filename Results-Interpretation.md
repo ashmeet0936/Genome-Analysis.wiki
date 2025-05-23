@@ -44,8 +44,6 @@ In contrast, the oxic sample (**D1**) presented a more fragmented assembly with 
 
 These observations suggest clear differences in community structure between the samples. The hypoxic community in D3 seems both better assembled and more dominated by a few taxa, which could explain why it assembles more cleanly and supports stronger binning. This makes D3 a particularly attractive target for downstream functional analysis, especially of bins involved in hypoxia-related pathways like denitrification, sulfate reduction, and use of alternative electron acceptors. Bins like `D3_bin10` and `D3_bin18` are strong candidates for focused metabolic exploration, as they may carry key genes for survival in low-oxygen environments.
 
-For D1, further improvements could be explored—such as tweaking assembly parameters (e.g. k-mer size), applying polishing tools, or even incorporating long-read data through hybrid assembly strategies. These could help generate longer contigs and improve overall binning resolution.
-
 Ultimately, tying together assembly metrics and mapping success gives us both technical validation and biological insight. Where the data assembles cleanly, the biology is easier to interpret—and where it's fragmented, we know where to dig deeper. This alignment helps us not only understand which taxa dominate each environment but also identify the genetic mechanisms that may explain why.
 
 ---
