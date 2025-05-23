@@ -147,7 +147,8 @@ It’s worth noting that even the best assemblies can have gaps in low-coverage 
 
 ### Conclusion
 
-Overall, the pipeline I used produced high-quality MAGs—especially from the D3 (hypoxic) samples, which showed better contiguity and bin completeness. These results provide a guide for which bins one might focus on for metabolic reconstruction and ecological interpretation. Next steps could include integrating expression data and testing for key functional pathways in these communities.
+Overall, the pipeline I used produced high-quality MAGs—especially from the D3 (hypoxic) samples, which showed better contiguity and bin completeness. These results provide a guide for which bins one might focus on for metabolic reconstruction and ecological interpretation. Next steps could include integrating expression data and testing for key functional pathways in these communities.The combination of genome binning, functional annotation with Prokka, and gene expression quantification using HTSeq provided me a powerful framework to understand microbial community functions.  By linking key functional genes identified by Prokka with their expression profiles under oxic and hypoxic conditions, my project gave valuable insights into the adaptive strategies of different microbial populations.
+
 
 
 
