@@ -187,7 +187,7 @@ Unlike DNA coverage, which reflects potential presence, RNA expression shows act
 After retrieving raw data from SRA, I grouped the samples into **hypoxic** and **oxic** based on oxygen metadata for proper categorization.
 
 ---
-# 🧬 Comparing Microbial Communities in Oxic (D1) and Hypoxic (D3) Environments
+# Comparing Microbial Communities in Oxic (D1) and Hypoxic (D3) Environments
 
 I analyzed metagenomic samples from two environments in the Gulf of Mexico:
 
@@ -215,13 +215,13 @@ Why compare these? Because the amount of oxygen in an environment shapes the typ
 - **D3 has a huge contig (343kbp)**, which is great—long contigs are more informative.
 - **GC content** is slightly higher in D3, hinting that the microbes there may have different evolutionary traits.
 
-**Bottom line:** The hypoxic environment (D3) produced a better-quality assembly.
+**meaning** The hypoxic environment (D3) produced a better-quality assembly in thi case.
 
 ---
 
 ## Bins and Mapping: Are the Assemblies Useful?
 
-We binned the assemblies to group together contigs from the same organism, and then we checked how many reads from the sample actually matched these bins.
+Then binning of the assemblies was done to group together contigs from the same organism, and then we checked how many reads from the sample actually matched these bins.
 
 ### What Did We See?
 
@@ -248,7 +248,7 @@ I used **GTDB-Tk** to classify the bins taxonomically.
 
 ## How Similar Are These Genomes to Known Ones?
 
-I compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
+Then I, compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
 
 ![ANI vs. MSA](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
 
@@ -327,7 +327,7 @@ Still see core genes here, but now also:
 
 - The **hypoxic (D3)** environment gave us **better genome assemblies**.
 - D3 also showed signs of **higher novelty**—microbes that are less studied or even new.
-- We found **functional differences** between microbes from oxic and hypoxic zones.
+- We also found **functional differences** between microbes from oxic and hypoxic zones.
 - Some genes, especially those linked to survival in low oxygen, are more abundant in D3.
 
 ### Things to Keep in Mind
