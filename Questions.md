@@ -1,5 +1,5 @@
 
-## What are “dead zones” in the Gulf of Mexico, and what did the authors focus on?
+## What are “dead zones” in the Gulf of Mexico, and on what aspects of them did the authors focus?
 A “dead zone” is an area with very low dissolved oxygen (hypoxia) that can harm or even kill marine life. In the Gulf of Mexico, these zones appear seasonally when heavy nutrient runoff results in  microbial growth that use up most of the oxygen. In this paper the authors goal was to identify and describe uncultivated bacterial groups living in these low oxygen waters, and how they process nutrients,influencing the biogeochemical cycles.
 
 ## What different kinds of sequencing data were used for the genome assembly? Why did they use more than one technique?
