@@ -6,7 +6,7 @@ A “dead zone” is an area with very low dissolved oxygen (hypoxia) that can h
 As the samples collected didnt have a reference genome available , they used metagenomic DNA sequencing for the primary assembly from the mixed community. It was paired with metatranscriptomic RNA seq to identify the genes were involved actively in expression. Using both gives a clearer, stronger picture than either alone.
 
 ## In our lab we will use a subset of the data from the paper. Do you think it will influence the outcome/your results?
-Yeah, a bit. The workflow still works, but we’ll likely recover fewer MAGs and miss some rare pathways. The main patterns should still show up (aerobic respiration even in low O2, some N/S cycling, CAZymes), just less complete and a little noisier.
+Yeah, a bit. The workflow still works, but we’ll likely recover fewer MAGs and miss some rare pathways. The main patterns should still show up (aerobic respiration even in low O2, some N/S cycling, CAZymes), maybe just with a bit more noise.
 
 ## What is read trimming and why is it useful?
 It makes the data more high quality and gets rid of unwanted reads. It involves removing adapters and low‑quality bases that reduces errors in the assembly/mapping step.
