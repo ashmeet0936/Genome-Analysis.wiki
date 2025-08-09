@@ -12,7 +12,7 @@ The main steps taken in the analysis by the authors:
 
 # QC of DNA and RNA reads
 
-First the data was acquired I compared it against the metadata on NCBI. I put the DNA and RNA fasta files in seperate folders in my directory and named them with _1 (forward) and _2(reverse) signifying paired strands. I also renamed all the files according to the sites( D1&D3) to which they belonged (oxic or hypoxic) to get a clear understanding between the two different conditions. 
+First the data that was acquired I compared it against the metadata on NCBI. I put the DNA and RNA fasta files in seperate folders in my directory and named them with _1 (forward) and _2(reverse) signifying paired strands. I also renamed all the files according to the sites( D1&D3) to which they belonged (oxic or hypoxic) to get a clear understanding between the two different conditions. 
 D1 (Oxic): An area with ample oxygen.
 D3 (Hypoxic): An area with very low or no oxygen.
 The very first step in the analysis is trimming to remove the adapters and noise. To be noted, this was only done for RNA data as DNA data was preprocessed. Then FastQC is used to check the quality. Metrics like coverage and depth were used here. It ensures higher data accuracy and reliable future downstream analysis.
