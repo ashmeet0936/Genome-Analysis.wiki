@@ -70,6 +70,8 @@ After I selected my good bins from CheckM, the next step was annotating them so 
 
 
 Prokka annotation summary for selected MAGs:
+
+
 <img width="397" height="297" alt="image" src="https://github.com/user-attachments/assets/c6566c41-c06b-4edb-92a5-a332ffe65e15" />
 
 
