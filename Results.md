@@ -36,3 +36,31 @@ D3 came out less fragmented (178,662 contigs) than D1 (201,149), with a slightly
 
 I believe the contiguity and binning patterns make sense biologically too as D3’s hypoxic community seems dominated by a few well‑adapted lineages (cleaner assembly, stronger bins), while D1 assembly reflects a mixed community with more diverse taxa able to live in that environment. 
 
+# Binning 
+The next step was to group the assembled genomes into clusters called bins to represent single individual organisms. I binned the two sites independently. Different communities and coverages per site can confuse clustering if mixed, so per‑site binning usually gives cleaner genomes and fewer cross‑sample bins. To achieve this MetaBAT2 groups contigs into bins by looking at two main signals. First is coverage, where the reads are mapped back to the assembly and see how much each contig is covered. Contigs with similar profiling indicate belonging to the same microbe. It's super helpful for telling apart organisms that have similar sequence makeup. Second is sequence composition where MetaBAT2 checks tetranucleotide patterns in each contig. Different microbes tend to have their own fingerprints in these tetra‑mer frequencies, so similar patterns suggest a shared origin. Putting coverage and tetra‑mer fingerprints together lets the tool cluster contigs into bins that represent real organisms in a mixed community. These bins are what we use for further downstream analysis.
+
+After getting the bins, I used CheckM to evaluate them. 
+
+<img width="1578" height="643" alt="image" src="https://github.com/user-attachments/assets/e7873205-e172-4d54-85d6-c83d939a984a" />
+<img width="1613" height="789" alt="image" src="https://github.com/user-attachments/assets/dbb28694-1c23-436f-b8e1-ecec65eeefb1" />
+
+I ran CheckM on all bins from D1 (oxic) and D3 (hypoxic). Its mainly used to estimate completeness meaning how much of a genome we captured and contamination which means how much extra noise from other genomes leaked in. Higher completeness and low contamination means a cleaner, more usable MAG for downstream steps like taxonomy and annotation.
+
+### Selected High-Quality Bins (Completeness ≥85%, Contamination ≤5.5%)
+
+| Site | Bin ID         | Completeness (%) | Contamination (%) |
+| ---- | -------------- | ---------------- | ----------------- |
+| D1   | D1_binning.24  | 96.58            | 2.99              |
+| D1   | D1_binning.2   | 93.16            | 4.13              |
+| D1   | D1_binning.4   | 89.14            | 3.08              |
+| D1   | D1_binning.14  | 85.96            | 1.58              |
+| D3   | D3_binning.32  | 97.63            | 0.10              |
+| D3   | D3_binning.18  | 96.21            | 1.10              |
+| D3   | D3_binning.10  | 94.77            | 3.42              |
+| D3   | D3_binning.21  | 94.41            | 0.00              |
+
+The threshold I used was higher than the usual community suggested one around >90%/<5%, as I believe it gave a good balance between being not too specific and not too sensitive for our specific dataset of highly diverse metagenomic sample. Also, for my analysis as D1 was more fragmented than D3, so a hard 90/5 cutoff would have dropped several otherwise good D1 bins and biased comparison toward D3. The 85/5.5 rule lets me keep comparable bins from both 
+and resulting in a bias.
+
+Both sites produced solid MAGs, but D3 includes a couple that are exceptionally clean (near 0 contamination), which matches the idea that some adapated hypoxic taxa are abundant and assemble/bin more cleanly.
+
