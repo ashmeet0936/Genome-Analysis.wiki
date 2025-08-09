@@ -26,6 +26,7 @@ I did the assemblies separately for D1 (oxic) and D3 (hypoxic). As the microbes 
 
 ## Evaluation
 After getting the assembly, the next step was to evaluate it. I ran QUAST on the separate MEGAHIT assemblies for the oxic (D1) and hypoxic (D3) sites.
+
 <img width="418" height="526" alt="image" src="https://github.com/user-attachments/assets/7a1225db-d1d7-4063-85fa-fff7e61e7e9b" />
 <img width="420" height="526" alt="image" src="https://github.com/user-attachments/assets/4c4f3d70-a0c0-4f51-96b8-7866b5f428bd" />
 
