@@ -109,17 +109,25 @@ I also checked RED (Relative Evolutionary Divergence). Higher RED suggests a mor
 
 ![RED Values](https://github.com/user-attachments/assets/88f84bfc-8e6b-4577-b610-5dcbf963d009)
 
+
+# Abundance Mapping
+ 
+I used BWA to estimate the abundance of reconstructed genomes by mapping the reads to the .fa files.
+
+<img width="2400" height="1800" alt="figure2_heatmap" src="https://github.com/user-attachments/assets/3c5f69df-04b4-4b43-81c1-2fd8d3e95b66" />
+
+After mapping the reads back to each MAG and plotting their relative abundance in D1 vs D3, most bins show modest shifts between sites, but a few stand out. D3_bin10 is clearly enriched in D3 compared to D1, suggesting it’s more successful under low‑oxygen conditions. D3_bin18 and D3_bin21 also lean higher in D3, pointing to hypoxia‑adapted lineages. In contrast, several D1 bins for e.g D1_bin4 and D1_bin2 are steadier or a bit higher in D1, which fits an oxic lifestyle. Taken together, the heatmap shows a community that shifts with oxygen: D1 favors classic aerobic bins, while D3 highlights taxa that likely rely on a stress‑tolerant alternative ways of respiration
 ---
 
 
 # Conclusion
 
-Nitrogen and Sulfur Cycling:
+### ## Nitrogen and Sulfur Cycling:
 In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory nitrite reduction, and sulfur metabolism in hypoxic conditions.
 
 Based on the GTDB‑Tk placements, some of my MAGs fall into groups commonly linked to nitrogen and sulfur cycling in marine waters. For example, the Nitrospinota MAG (D3_bin10; Nitrohelix) and the Gammaproteobacteria MAG (D3_bin18; Chromatiales/Sedimenticolaceae) are taxa frequently associated with nitrite/nitrate transformations and sulfur redox processes in low‑oxygen settings, while Planctomycetota (D1_bin4, D3_bin32) can also carry nitrite reduction genes in some lineages.
 
-Metabolic Reconstruction
+### Metabolic Reconstruction
 
 Gene name | Function | Bins(Prokka annotation file)
 -- | -- | --
@@ -128,10 +136,12 @@ RuBisCO large chain | CO₂ fixation (Calvin cycle) | D3_bin10.gff
 pyrG (CTP synthase) | Builds CTP (DNA/RNA building block) | D1_bin14.tsv; D1_bin2.tsv; D1_bin4.tsv; D3_bin10.tsv; D3_bin18.tsv; D3_bin21.tsv; D3_bin32.tsv
 
 
-From my Prokka annotations and HTSeq expression data, I detected key coding sequences (CDSs), a few genes stood out. GroEL helps proteins fold and protects the cell under stress. CTP synthase makes building blocks for DNA and RNA, while DacC helps rebuild the cell wall. EF-G is part of the protein-making machinery, and ferredoxin-dependent glutamate synthase is tied to nitrogen metabolism. We also saw genes for polyamine production, which help cells grow and handle stress.
+From my Prokka annotations and HTSeq expression data, I detected key coding sequences (CDSs), a few genes stood out. GroEL helps proteins fold and protects the cell under stress. CTP synthase makes building blocks for DNA and RNA, while DacC helps rebuild the cell wall. EF-G is part of the protein-making machinery, and ferredoxin-dependent glutamate synthase is tied to nitrogen metabolism.
 
-One exciting find was the RuBisCO large chain — the key enzyme for fixing CO₂ in the Calvin cycle. This suggests some microbes, like Nitrospinota, might be turning inorganic carbon into biomass. We also found RosC histidine kinase, which lets cells sense and respond to environmental signals, including changes in oxygen.
----
+One exciting find was the RuBisCO large chain which is a key enzyme for fixing CO₂ in the Calvin cycle. This suggests some microbes, like Nitrospinota, might be turning inorganic carbon into biomass. I also found RosC histidine kinase, which lets cells sense and respond to environmental signals, including changes in oxygen. 
+
+In short, the study shows that by looking at both the genetic material and the activity of microbes, we can see how their functions change between oxygen-rich and low-oxygen environments. It also proves that these microbes aren’t just surviving when oxygen is low but are also actively changing nitrogen, sulfur, and carbon in the water, which helps cause and maintain the seasonal low-oxygen conditions in the such dead zones.
+--
 
 ## Acknowledgments
 
