@@ -74,4 +74,8 @@ Prokka annotation summary for selected MAGs:
 
 <img width="397" height="297" alt="image" src="https://github.com/user-attachments/assets/c6566c41-c06b-4edb-92a5-a332ffe65e15" />
 
+# Phylogenetic placement
+
+After building the MAGS from the assembly and binning, the next step was to find out where they sit on the bacterial/archaeal family tree. In other words, I wanted to assign each MAG a proper taxonomy and place it in a trusted reference tree so I can see the diversity in my samples and how these microbes are related. For this, I used GTDB-Tk, which uses GTDB to pull out marker genes, compare them to references, and give each MAG a standardized taxonomic label and a spot on the tree. This makes the names consistent and will let me compare D1 vs D3 backed  with a solid history :) .
+
 
