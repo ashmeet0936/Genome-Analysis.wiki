@@ -6,8 +6,11 @@ I try to show how microbial communities adapt and contribute to biogeochemical c
 The main steps taken in the analysis by the authors:
 
 -Metagenomic assembly
+
 -Binning
+
 -Phylogenetic analysis
+
 -RNA expression analysis
 
 # QC of DNA and RNA reads
@@ -74,119 +77,58 @@ Prokka annotation summary for selected MAGs:
 
 <img width="397" height="297" alt="image" src="https://github.com/user-attachments/assets/c6566c41-c06b-4edb-92a5-a332ffe65e15" />
 
+Bins like D1_bin4 and D3_bin32 have more CDS, which usually means larger or more gene-rich genomes. D3 bins tended to have more tRNAs, suggesting a broader translation options. rRNAs were low, which is normal with short-read assemblies as rRNA regions are hard to assemble. These annotations give me the gene IDs I need for potential metabolic pathway mapping.
+
+![Functional Annotation](https://github.com/user-attachments/assets/27a634f9-622b-4cd6-85f7-87dcced82af3)
+
+
 # Phylogenetic placement
 
 After building the MAGS from the assembly and binning, the next step was to find out where they sit on the bacterial/archaeal family tree. In other words, I wanted to assign each MAG a proper taxonomy and place it in a trusted reference tree so I can see the diversity in my samples and how these microbes are related. For this, I used GTDB-Tk, which uses GTDB to pull out marker genes, compare them to references, and give each MAG a standardized taxonomic label and a spot on the tree. This makes the names consistent and will let me compare D1 vs D3 backed  with a solid history :) .
 
-I used **GTDB-Tk** to classify the bins taxonomically.
+The summary table I got from the GTDB-k summary.tsv file: 
+
+Bin ID | Phylum | Class | Order | Family | Genus | Species
+-- | -- | -- | -- | -- | -- | --
+D1_bin14 | Actinomycetota | Actinomycetes | S36-B12 | GCA-2699445 | GCA-2699445 | —
+D1_bin2 | Actinomycetota | Acidimicrobiia | Acidimicrobiales | UBA8592 | UBA8592 | UBA8592 sp002380145
+D1_bin24 | Actinomycetota | Acidimicrobiia | Acidimicrobiales | Poriferisodaliceae | UBA6944 | UBA6944 sp002296525
+D1_bin4 | Planctomycetota | Planctomycetia | Pirellulales | UBA1268 | UBA1268 | UBA1268 sp009922585
+D3_bin10 | Nitrospinota | Nitrospinia | Nitrospinales | VA-1 | Nitrohelix | —
+D3_bin18 | Pseudomonadota | Gammaproteobacteria | Chromatiales | Sedimenticolaceae | VMDJ01 | —
+D3_bin21 | Marinisomatota | UBA8477 | UBA8477 | JABMPR01 | JABMPR01 | —
+D3_bin32 | Planctomycetota | Planctomycetia | Pirellulales | UBA1268 | QWPN01 | QWPN01 sp027592945
+
+I used GTDB-Tk to assign taxonomy to my MAGs and see how they line up on the bacterial/archaeal tree. The phylum breakdown shows a bunch of D1 bins falling into Actinomycetota, and both D1 and D3 have Planctomycetota. A few D3 bins didn’t match well to known references, which likely means they’re  potentially novel. 
 
 ![MAGs per Phylum](https://github.com/user-attachments/assets/5c58b806-9c05-45ee-ad9c-7e86ac928605)
 
-### Key Findings
 
-- Many bins from D1 belonged to **Actinomycetota**, a phylum known for soil bacteria and antibiotic production.
-- Bins from both D1 and D3 belonged to **Planctomycetota**, a phylum with some very unique cell biology.
-- Some bins (especially from D3) couldn’t be matched well to known microbes. These may be **new or less studied organisms**!
-
-**Why this matters**: Hypoxic zones might harbor more novel microbes, potentially due to the challenging conditions that select for unusual adaptations.
 
 ---
 
-## How Similar Are These Genomes to Known Ones?
 
-Then I, compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
+To check how close these MAGs are to known genomes, I looked at ANI(Average Nucleotide Identity) and MSA(Multiple Sequence Alignment percent) from GTDB-Tk. High ANI plus high MSA means the MAG is very similar to a known microbe (like D1_bin2 and D1_bin24). Cases with decent ANI but lower MSA (like D3_bin10 and D3_bin18) point to possible new strains or more distant relatives. In short, D3 seems to have more new kind of genomes, which is cool for discovering new biology.
 
 ![ANI vs. MSA](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
 
-### What We Learned
-
-- **High ANI and MSA** = close relatives to known microbes (e.g., `D1_bin2`, `D1_bin24`).
-- **Low MSA** but decent ANI = possible **novel strains** (e.g., `D3_bin10`, `D3_bin18`).
-
-This suggests that D3 might contain microbes we haven’t seen much of before—cool for discovering new biology!
-
 ---
 
-## RED Values: How "New" Are These Microbes?
-
-RED stands for **Relative Evolutionary Divergence**. Higher RED = more recently evolved organisms.
+I also checked RED (Relative Evolutionary Divergence). Higher RED suggests a more recently diverged branch. D1_bin14 (Actinomycetota) had one of the highest RED scores (~0.98), and several D3 bins (Nitrospinota, Marinisomatota, Pseudomonadota) showed moderate-to-high RED too. That supports the idea that we’re seeing evolutionary diversity, especially in the hypoxic site.
 
 ![RED Values](https://github.com/user-attachments/assets/88f84bfc-8e6b-4577-b610-5dcbf963d009)
 
-###  Findings
-
-- `D1_bin14` (Actinomycetota) had the **highest RED** (~0.98), indicating it's a pretty new branch on the tree of life.
-- Bins from **Nitrospinota, Marinisomatota, Pseudomonadota** (mainly D3) also showed **moderate-to-high RED**, hinting at interesting diversity.
-
 ---
-
-## What Functions Do These Microbes Have?
-
-I ran **Prokka** to find protein-coding genes, tRNAs, and rRNAs.
-
-![Functional Annotation](https://github.com/user-attachments/assets/27a634f9-622b-4cd6-85f7-87dcced82af3)
-
-### Main Observations
-
-- **More CDS (coding sequences)** in `D1_bin4` and `D3_bin32`—these might be larger genomes.
-- **More tRNAs** in D3 bins, suggesting they can make more types of proteins.
-- **Few rRNAs**, which is common since they’re hard to assemble.
-
- **Why care?** Functional genes tell us what these microbes might be doing—like metabolizing oxygen, fixing nitrogen, or surviving in harsh environments.
-
----
-
-## Which Genes Are Most Abundant?
-
-Then I counted which genes had the most reads in each environment.
-
-### Important Genes in D1 (Oxic)
-
-| Gene  | Reads |
-|-------|-------|
-| atpB, pth, guaB, argG, guaA, truB, truA, hisD, metK, pyrG | 9619 each |
-
-These are **core metabolism genes**—needed for ATP synthesis, amino acid biosynthesis, etc. Makes sense for a high-oxygen environment with active microbes!
-
-![Top Genes Oxic](https://github.com/user-attachments/assets/9b713abd-b163-46f5-b4e7-97fb0462d6b1)
-
----
-
-### Important Genes in D3 (Hypoxic)
-
-| Gene | Reads |
-|------|-------|
-| argG, metK, pyrG, pth, btuD_1, btuD_2, hisD, guaA, miaB, atpB | 13957 each |
-
-Still see core genes here, but now also:
-- **btuD**: Involved in vitamin B12 transport (needed more in anaerobic conditions).
-- **miaB**: Related to tRNA modification—may help translation under stress.
-
-![Top Genes Hypoxic](https://github.com/user-attachments/assets/9669fc1a-51da-4a53-a6c4-6b299cc68093)
-
- **Takeaway**: Even though many essential genes are shared, some are more prominent in hypoxic conditions—hinting at adaptation to low oxygen.
-
----
+Finally, I compared which genes had the most reads in each environment. In D1 (oxic), the top hits are core metabolism genes (atpB, pth, guaA/guaB, argG, truA/truB, hisD, metK, pyrG), which makes sense for a high-oxygen setting with active growth. In D3 (hypoxic), core genes are still abundant, but I also see btuD (vitamin B12 transport) and miaB (tRNA modification) standing out.
 
 
-### Summmary
 
-- The **hypoxic (D3)** environment gave us **better genome assemblies**.
-- D3 also showed signs of **higher novelty**—microbes that are less studied or even new.
-- We also found **functional differences** between microbes from oxic and hypoxic zones.
-- Some genes, especially those linked to survival in low oxygen, are more abundant in D3.
+# Conclusion
 
-### Things to Keep in Mind
+Nitrogen and Sulfur Cycling:
+In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory nitrite reduction, and sulfur metabolism in hypoxic conditions.
 
-- Even the best assemblies can have errors—some microbes may still be under-represented.
-- Using long-read sequencing in future could give even better results.
-
----
-
-## Future Directions
-
-- Consider **metaproteomics** or **cultivation** methods for validation of metabolic functions.  
-- Perform **seasonal or longitudinal sampling** to track dynamic microbial responses.
+Based on the GTDB‑Tk placements, some of my MAGs fall into groups commonly linked to nitrogen and sulfur cycling in marine waters. For example, the Nitrospinota MAG (D3_bin10; Nitrohelix) and the Gammaproteobacteria MAG (D3_bin18; Chromatiales/Sedimenticolaceae) are taxa frequently associated with nitrite/nitrate transformations and sulfur redox processes in low‑oxygen settings, while Planctomycetota (D1_bin4, D3_bin32) can also carry nitrite reduction genes in some lineages.
 
 ---
 
@@ -197,3 +139,5 @@ Raw sequencing data was sourced from the **NIH Sequence Read Archive (SRA)**.
 The best TA- Lorenzo.
 
 
+
+<
