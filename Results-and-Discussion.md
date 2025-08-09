@@ -78,4 +78,122 @@ Prokka annotation summary for selected MAGs:
 
 After building the MAGS from the assembly and binning, the next step was to find out where they sit on the bacterial/archaeal family tree. In other words, I wanted to assign each MAG a proper taxonomy and place it in a trusted reference tree so I can see the diversity in my samples and how these microbes are related. For this, I used GTDB-Tk, which uses GTDB to pull out marker genes, compare them to references, and give each MAG a standardized taxonomic label and a spot on the tree. This makes the names consistent and will let me compare D1 vs D3 backed  with a solid history :) .
 
+I used **GTDB-Tk** to classify the bins taxonomically.
+
+![MAGs per Phylum](https://github.com/user-attachments/assets/5c58b806-9c05-45ee-ad9c-7e86ac928605)
+
+### Key Findings
+
+- Many bins from D1 belonged to **Actinomycetota**, a phylum known for soil bacteria and antibiotic production.
+- Bins from both D1 and D3 belonged to **Planctomycetota**, a phylum with some very unique cell biology.
+- Some bins (especially from D3) couldn’t be matched well to known microbes. These may be **new or less studied organisms**!
+
+**Why this matters**: Hypoxic zones might harbor more novel microbes, potentially due to the challenging conditions that select for unusual adaptations.
+
+---
+
+## How Similar Are These Genomes to Known Ones?
+
+Then I, compared our bins to reference genomes using **ANI (Average Nucleotide Identity)** and **MSA (Multiple Sequence Alignment percent)**.
+
+![ANI vs. MSA](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
+
+### What We Learned
+
+- **High ANI and MSA** = close relatives to known microbes (e.g., `D1_bin2`, `D1_bin24`).
+- **Low MSA** but decent ANI = possible **novel strains** (e.g., `D3_bin10`, `D3_bin18`).
+
+This suggests that D3 might contain microbes we haven’t seen much of before—cool for discovering new biology!
+
+---
+
+## RED Values: How "New" Are These Microbes?
+
+RED stands for **Relative Evolutionary Divergence**. Higher RED = more recently evolved organisms.
+
+![RED Values](https://github.com/user-attachments/assets/88f84bfc-8e6b-4577-b610-5dcbf963d009)
+
+###  Findings
+
+- `D1_bin14` (Actinomycetota) had the **highest RED** (~0.98), indicating it's a pretty new branch on the tree of life.
+- Bins from **Nitrospinota, Marinisomatota, Pseudomonadota** (mainly D3) also showed **moderate-to-high RED**, hinting at interesting diversity.
+
+---
+
+## What Functions Do These Microbes Have?
+
+I ran **Prokka** to find protein-coding genes, tRNAs, and rRNAs.
+
+![Functional Annotation](https://github.com/user-attachments/assets/27a634f9-622b-4cd6-85f7-87dcced82af3)
+
+### Main Observations
+
+- **More CDS (coding sequences)** in `D1_bin4` and `D3_bin32`—these might be larger genomes.
+- **More tRNAs** in D3 bins, suggesting they can make more types of proteins.
+- **Few rRNAs**, which is common since they’re hard to assemble.
+
+ **Why care?** Functional genes tell us what these microbes might be doing—like metabolizing oxygen, fixing nitrogen, or surviving in harsh environments.
+
+---
+
+## Which Genes Are Most Abundant?
+
+Then I counted which genes had the most reads in each environment.
+
+### Important Genes in D1 (Oxic)
+
+| Gene  | Reads |
+|-------|-------|
+| atpB, pth, guaB, argG, guaA, truB, truA, hisD, metK, pyrG | 9619 each |
+
+These are **core metabolism genes**—needed for ATP synthesis, amino acid biosynthesis, etc. Makes sense for a high-oxygen environment with active microbes!
+
+![Top Genes Oxic](https://github.com/user-attachments/assets/9b713abd-b163-46f5-b4e7-97fb0462d6b1)
+
+---
+
+### Important Genes in D3 (Hypoxic)
+
+| Gene | Reads |
+|------|-------|
+| argG, metK, pyrG, pth, btuD_1, btuD_2, hisD, guaA, miaB, atpB | 13957 each |
+
+Still see core genes here, but now also:
+- **btuD**: Involved in vitamin B12 transport (needed more in anaerobic conditions).
+- **miaB**: Related to tRNA modification—may help translation under stress.
+
+![Top Genes Hypoxic](https://github.com/user-attachments/assets/9669fc1a-51da-4a53-a6c4-6b299cc68093)
+
+ **Takeaway**: Even though many essential genes are shared, some are more prominent in hypoxic conditions—hinting at adaptation to low oxygen.
+
+---
+
+
+### Summmary
+
+- The **hypoxic (D3)** environment gave us **better genome assemblies**.
+- D3 also showed signs of **higher novelty**—microbes that are less studied or even new.
+- We also found **functional differences** between microbes from oxic and hypoxic zones.
+- Some genes, especially those linked to survival in low oxygen, are more abundant in D3.
+
+### Things to Keep in Mind
+
+- Even the best assemblies can have errors—some microbes may still be under-represented.
+- Using long-read sequencing in future could give even better results.
+
+---
+
+## Future Directions
+
+- Consider **metaproteomics** or **cultivation** methods for validation of metabolic functions.  
+- Perform **seasonal or longitudinal sampling** to track dynamic microbial responses.
+
+---
+
+## Acknowledgments
+
+Thanks to the **UPPMAX computing facility** for resources and support.  
+Raw sequencing data was sourced from the **NIH Sequence Read Archive (SRA)**.
+The best TA- Lorenzo.
+
 
