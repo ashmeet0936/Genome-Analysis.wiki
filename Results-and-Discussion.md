@@ -103,15 +103,6 @@ I used GTDB-Tk to assign taxonomy to my MAGs and see how they line up on the bac
 
 ![MAGs per Phylum](https://github.com/user-attachments/assets/5c58b806-9c05-45ee-ad9c-7e86ac928605)
 
-
-
----
-
-
-To check how close these MAGs are to known genomes, I looked at ANI(Average Nucleotide Identity) and MSA(Multiple Sequence Alignment percent) from GTDB-Tk. High ANI plus high MSA means the MAG is very similar to a known microbe (like D1_bin2 and D1_bin24). Cases with decent ANI but lower MSA (like D3_bin10 and D3_bin18) point to possible new strains or more distant relatives. In short, D3 seems to have more new kind of genomes, which is cool for discovering new biology.
-
-![ANI vs. MSA](https://github.com/user-attachments/assets/693efb4d-0f1f-4401-8352-3b6e1d2f8198)
-
 ---
 
 I also checked RED (Relative Evolutionary Divergence). Higher RED suggests a more recently diverged branch. D1_bin14 (Actinomycetota) had one of the highest RED scores (~0.98), and several D3 bins (Nitrospinota, Marinisomatota, Pseudomonadota) showed moderate-to-high RED too. That supports the idea that we’re seeing evolutionary diversity, especially in the hypoxic site.
@@ -119,8 +110,6 @@ I also checked RED (Relative Evolutionary Divergence). Higher RED suggests a mor
 ![RED Values](https://github.com/user-attachments/assets/88f84bfc-8e6b-4577-b610-5dcbf963d009)
 
 ---
-Finally, I compared which genes had the most reads in each environment. In D1 (oxic), the top hits are core metabolism genes (atpB, pth, guaA/guaB, argG, truA/truB, hisD, metK, pyrG), which makes sense for a high-oxygen setting with active growth. In D3 (hypoxic), core genes are still abundant, but I also see btuD (vitamin B12 transport) and miaB (tRNA modification) standing out.
-
 
 
 # Conclusion
@@ -130,6 +119,18 @@ In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory
 
 Based on the GTDB‑Tk placements, some of my MAGs fall into groups commonly linked to nitrogen and sulfur cycling in marine waters. For example, the Nitrospinota MAG (D3_bin10; Nitrohelix) and the Gammaproteobacteria MAG (D3_bin18; Chromatiales/Sedimenticolaceae) are taxa frequently associated with nitrite/nitrate transformations and sulfur redox processes in low‑oxygen settings, while Planctomycetota (D1_bin4, D3_bin32) can also carry nitrite reduction genes in some lineages.
 
+Metabolic Reconstruction
+
+Gene name | Function | Bins(Prokka annotation file)
+-- | -- | --
+groEL | Protein folding, stress adaptation | D1_bin14.gff
+RuBisCO large chain | CO₂ fixation (Calvin cycle) | D3_bin10.gff
+pyrG (CTP synthase) | Builds CTP (DNA/RNA building block) | D1_bin14.tsv; D1_bin2.tsv; D1_bin4.tsv; D3_bin10.tsv; D3_bin18.tsv; D3_bin21.tsv; D3_bin32.tsv
+
+
+From my Prokka annotations and HTSeq expression data, I detected key coding sequences (CDSs), a few genes stood out. GroEL helps proteins fold and protects the cell under stress. CTP synthase makes building blocks for DNA and RNA, while DacC helps rebuild the cell wall. EF-G is part of the protein-making machinery, and ferredoxin-dependent glutamate synthase is tied to nitrogen metabolism. We also saw genes for polyamine production, which help cells grow and handle stress.
+
+One exciting find was the RuBisCO large chain — the key enzyme for fixing CO₂ in the Calvin cycle. This suggests some microbes, like Nitrospinota, might be turning inorganic carbon into biomass. We also found RosC histidine kinase, which lets cells sense and respond to environmental signals, including changes in oxygen.
 ---
 
 ## Acknowledgments
