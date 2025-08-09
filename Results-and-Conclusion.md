@@ -3,28 +3,26 @@
 The main aim of the paper is to evaluate the metabolic roles of uncultivated bacterioplankton in the Northern Gulf of Mexico dead zone by integrating metagenomic and metatranscriptomic data from two contrasting sites—hypoxic and oxic.
 I try to show how microbial communities adapt and contribute to biogeochemical cycles under low-oxygen conditions.
 
-The main steps taken in the analysis by the authors:
-
--Metagenomic assembly
-
--Binning
-
--Phylogenetic analysis
-
--RNA expression analysis
 
 # QC of DNA and RNA reads
 
 First the data that was acquired I compared it against the metadata on NCBI. I put the DNA and RNA fasta files in seperate folders in my directory and named them with _1 (forward) and _2(reverse) signifying paired strands. I also renamed all the files according to the sites( D1&D3) to which they belonged (oxic or hypoxic) to get a clear understanding between the two different conditions. 
-D1 (Oxic): An area with ample oxygen.
-D3 (Hypoxic): An area with very low or no oxygen.
+**D1 (Oxic):** An area with ample oxygen.
+**D3 (Hypoxic):** An area with very low or no oxygen.
 The very first step in the analysis is trimming to remove the adapters and noise. To be noted, this was only done for RNA data as DNA data was preprocessed. Then FastQC is used to check the quality. Metrics like coverage and depth were used here. It ensures higher data accuracy and reliable future downstream analysis.
 
-Untrimmed 133:
-<img width="1157" height="811" alt="image" src="https://github.com/user-attachments/assets/bab42540-0ca1-4841-9737-9a6310d5a8d3" />
+_**Untrimmed 137_1(forward):**_
+The quality scores across all bases appaers more varied.
 
-Trimmed 133:
-<img width="1222" height="829" alt="image" src="https://github.com/user-attachments/assets/89e4ce5a-7dc0-4b20-bf09-41acb6887c58" />
+
+<img width="1174" height="827" alt="image" src="https://github.com/user-attachments/assets/9aae78d3-f119-4b0c-a2d0-bc43306d3d28" />
+
+_**Trimmed 139_1(forward):**_
+The quality scores across all bases appear good because they are mostly above Q30. **Indicating that trimming provides better results.**
+
+
+<img width="1171" height="823" alt="image" src="https://github.com/user-attachments/assets/c9b6f0bf-b622-44b2-821a-3c1acdc2a592" />
+
 
 
 # Genome Assembly and Evaluation
@@ -131,7 +129,7 @@ After mapping the reads back to each MAG and plotting their relative abundance i
 # Conclusion
 
 ### Nitrogen and Sulfur Cycling:
-In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory nitrite reduction, and sulfur metabolism in hypoxic conditions.
+In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory nitrite reduction, and sulfur metabolism in lower oxygen conditions.
 
 Based on the GTDB‑Tk placements, some of my MAGs fall into groups commonly linked to nitrogen and sulfur cycling in marine waters. For example, the Nitrospinota MAG (D3_bin10; Nitrohelix) and the Gammaproteobacteria MAG (D3_bin18; Chromatiales/Sedimenticolaceae) are taxa frequently associated with nitrite/nitrate transformations and sulfur redox processes in low‑oxygen settings, while Planctomycetota (D1_bin4, D3_bin32) can also carry nitrite reduction genes in some lineages.
 
