@@ -64,3 +64,12 @@ and resulting in a bias.
 
 Both sites produced solid MAGs, but D3 includes a couple that are exceptionally clean (near 0 contamination), which matches the idea that some adapated hypoxic taxa are abundant and assemble/bin more cleanly.
 
+# Annotations
+
+After I selected my good bins from CheckM, the next step was annotating them so I know what genes they actually have.Prokka was used for this. It’s a fast, standard tool for prokaryote genomes that takes each bin and predicts genes (CDS), tRNAs, rRNAs, and assigns functions where possible. Prokka was a good choice here because its fast,runs quickly on lots of bins, consistently follows a same pipeline across all MAGs so results are comparable, and it gives clean outputs that can be plugged straight for downstream analysis. 
+
+
+Prokka annotation summary for selected MAGs:
+<img width="397" height="297" alt="image" src="https://github.com/user-attachments/assets/c6566c41-c06b-4edb-92a5-a332ffe65e15" />
+
+
