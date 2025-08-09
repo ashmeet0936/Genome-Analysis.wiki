@@ -20,6 +20,13 @@ D1 (Oxic): An area with ample oxygen.
 D3 (Hypoxic): An area with very low or no oxygen.
 The very first step in the analysis is trimming to remove the adapters and noise. To be noted, this was only done for RNA data as DNA data was preprocessed. Then FastQC is used to check the quality. Metrics like coverage and depth were used here. It ensures higher data accuracy and reliable future downstream analysis.
 
+Untrimmed 133:
+<img width="1157" height="811" alt="image" src="https://github.com/user-attachments/assets/bab42540-0ca1-4841-9737-9a6310d5a8d3" />
+
+Trimmed 133:
+<img width="1222" height="829" alt="image" src="https://github.com/user-attachments/assets/89e4ce5a-7dc0-4b20-bf09-41acb6887c58" />
+
+
 # Genome Assembly and Evaluation
 
 ## Assembly
@@ -37,7 +44,7 @@ After getting the assembly, the next step was to evaluate it. I ran QUAST on the
 
 D3 came out less fragmented (178,662 contigs) than D1 (201,149), with a slightly higher N50 (1,659 vs 1,496bp) and a much larger longest contig (343kb vs 150kb). GC content was similar (≈48.6% for D3, 47.4% for D1). Both had 0 ambiguous bases per 100kb. In short, D3 looks more continuous and should bin/map better, while D1 is a bit more fragmented. 
 
-I believe the contiguity and binning patterns make sense biologically too as D3’s hypoxic community seems dominated by a few well‑adapted lineages (cleaner assembly, stronger bins), while D1 assembly reflects a mixed community with more diverse taxa able to live in that environment. 
+I believe the contigs and binning patterns make sense biologically too as D3’s hypoxic community seems dominated by a few well‑adapted lineages (cleaner assembly, stronger bins), while D1 assembly reflects a mixed community with more diverse taxa able to live in that environment. 
 
 # Binning 
 The next step was to group the assembled genomes into clusters called bins to represent single individual organisms. I binned the two sites independently. Different communities and coverages per site can confuse clustering if mixed, so per‑site binning usually gives cleaner genomes and fewer cross‑sample bins. To achieve this MetaBAT2 groups contigs into bins by looking at two main signals. First is coverage, where the reads are mapped back to the assembly and see how much each contig is covered. Contigs with similar profiling indicate belonging to the same microbe. It's super helpful for telling apart organisms that have similar sequence makeup. Second is sequence composition where MetaBAT2 checks tetranucleotide patterns in each contig. Different microbes tend to have their own fingerprints in these tetra‑mer frequencies, so similar patterns suggest a shared origin. Putting coverage and tetra‑mer fingerprints together lets the tool cluster contigs into bins that represent real organisms in a mixed community. These bins are what we use for further downstream analysis.
@@ -114,15 +121,16 @@ I also checked RED (Relative Evolutionary Divergence). Higher RED suggests a mor
  
 I used BWA to estimate the abundance of reconstructed genomes by mapping the reads to the .fa files.
 
-<img width="2400" height="1800" alt="figure2_heatmap" src="https://github.com/user-attachments/assets/3c5f69df-04b4-4b43-81c1-2fd8d3e95b66" />
+<img width="600" height="500" alt="figure2_heatmap" src="https://github.com/user-attachments/assets/3c5f69df-04b4-4b43-81c1-2fd8d3e95b66" />
 
 After mapping the reads back to each MAG and plotting their relative abundance in D1 vs D3, most bins show modest shifts between sites, but a few stand out. D3_bin10 is clearly enriched in D3 compared to D1, suggesting it’s more successful under low‑oxygen conditions. D3_bin18 and D3_bin21 also lean higher in D3, pointing to hypoxia‑adapted lineages. In contrast, several D1 bins for e.g D1_bin4 and D1_bin2 are steadier or a bit higher in D1, which fits an oxic lifestyle. Taken together, the heatmap shows a community that shifts with oxygen: D1 favors classic aerobic bins, while D3 highlights taxa that likely rely on a stress‑tolerant alternative ways of respiration
+
 ---
 
 
 # Conclusion
 
-### ## Nitrogen and Sulfur Cycling:
+### Nitrogen and Sulfur Cycling:
 In the paper, SAR406 and SAR202 are linked with nitrate reduction, dissimilatory nitrite reduction, and sulfur metabolism in hypoxic conditions.
 
 Based on the GTDB‑Tk placements, some of my MAGs fall into groups commonly linked to nitrogen and sulfur cycling in marine waters. For example, the Nitrospinota MAG (D3_bin10; Nitrohelix) and the Gammaproteobacteria MAG (D3_bin18; Chromatiales/Sedimenticolaceae) are taxa frequently associated with nitrite/nitrate transformations and sulfur redox processes in low‑oxygen settings, while Planctomycetota (D1_bin4, D3_bin32) can also carry nitrite reduction genes in some lineages.
@@ -141,9 +149,9 @@ From my Prokka annotations and HTSeq expression data, I detected key coding sequ
 One exciting find was the RuBisCO large chain which is a key enzyme for fixing CO₂ in the Calvin cycle. This suggests some microbes, like Nitrospinota, might be turning inorganic carbon into biomass. I also found RosC histidine kinase, which lets cells sense and respond to environmental signals, including changes in oxygen. 
 
 In short, the study shows that by looking at both the genetic material and the activity of microbes, we can see how their functions change between oxygen-rich and low-oxygen environments. It also proves that these microbes aren’t just surviving when oxygen is low but are also actively changing nitrogen, sulfur, and carbon in the water, which helps cause and maintain the seasonal low-oxygen conditions in the such dead zones.
---
 
-## Acknowledgments
+
+# Acknowledgments
 
 Thanks to the **UPPMAX computing facility** for resources and support.  
 Raw sequencing data was sourced from the **NIH Sequence Read Archive (SRA)**.
