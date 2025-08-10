@@ -146,7 +146,7 @@ From my Prokka annotations and HTSeq expression data, I detected key coding sequ
 
 One exciting find was the RuBisCO large chain which is a key enzyme for fixing CO₂ in the Calvin cycle. This suggests some microbes, like Nitrospinota, might be turning inorganic carbon into biomass. I also found RosC histidine kinase, which lets cells sense and respond to environmental signals, including changes in oxygen. 
 
-In short, the study shows that by looking at both the genetic material and the activity of microbes, we can see how their functions change between oxygen-rich and low-oxygen environments. It also proves that these microbes aren’t just surviving when oxygen is low but are also actively changing nitrogen, sulfur, and carbon in the water, which helps cause and maintain the seasonal low-oxygen conditions in the such dead zones.
+To conclude, the project/study shows that by looking at both the genetic material and the activity of microbes, we can see how their functions change between oxygen-rich and low-oxygen environments. It also proves that these microbes aren’t just surviving when oxygen is low but are also actively changing nitrogen, sulfur, and carbon in the water, which helps cause and maintain the seasonal low-oxygen conditions in the such dead zones.
 
 
 # Acknowledgments
