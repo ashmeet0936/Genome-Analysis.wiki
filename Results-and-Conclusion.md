@@ -151,10 +151,11 @@ In short, the study shows that by looking at both the genetic material and the a
 
 # Acknowledgments
 
-Thanks to the **UPPMAX computing facility** for resources and support.  
-Raw sequencing data was sourced from the **NIH Sequence Read Archive (SRA)**.
+Thanks to the UPPMAX computing facility for resources and support.  
+Raw sequencing data was sourced from the NIH Sequence Read Archive (SRA).
+
+
 The best TA- Lorenzo.
 
 
 
-<
